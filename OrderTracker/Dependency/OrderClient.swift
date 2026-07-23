@@ -27,6 +27,8 @@ extension OrderClient:DependencyKey {
         return try decoder.decode([Order].self, from: data)
     } streamOrderStatus: { _ in
         AsyncStream { continuation in
+            /// This will make the status of the order status every 2 secs
+            /// NOTE: This is a good way to implement specially if it is using a SSE (Server-Side Event) or Websocket
             Task {
                 for state in OrderStatus.allCases {
                     try? await Task.sleep(nanoseconds: 2_000_000_000)

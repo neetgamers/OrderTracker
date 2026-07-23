@@ -37,13 +37,13 @@ final class OrderListFeatureTests:XCTestCase {
 final class OrderClientTest: XCTestCase {
     func testLiveValue_DecodeJSON() async throws {
         let orders = try await OrderClient.liveValue.fetchOrders()
-        XCTAssertEqual(orders.count, 2)
+        XCTAssertEqual(orders.count, 3)
         let firstOrder = orders[0]
         XCTAssertEqual(firstOrder.id, "1")
         XCTAssertEqual(firstOrder.status, .pending)
         
         let calendar = Calendar(identifier: .gregorian)
-        var components = calendar.dateComponents(in: TimeZone(abbreviation: "UTC")!, from: firstOrder.estimatedDelivery)
+        let components = calendar.dateComponents(in: TimeZone(abbreviation: "UTC")!, from: firstOrder.estimatedDelivery)
         XCTAssertEqual(components.year, 2026)
         XCTAssertEqual(components.month, 7)
     }

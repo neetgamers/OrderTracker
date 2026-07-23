@@ -144,7 +144,7 @@ extension OrderListViewController: UITableViewDataSource, UITableViewDelegate {
         let order = currentOrders[indexPath.row]
         var content = cell.defaultContentConfiguration()
         content.text = "Order: \(order.customerName)"
-        content.secondaryText = "Status: \(order.status.rawValue)"
+        content.secondaryText = "Status: \(order.status.segmentName)"
         cell.contentConfiguration = content
         return cell
     }

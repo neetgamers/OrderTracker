@@ -20,7 +20,7 @@ extension OrderClient:DependencyKey {
         }
         
         let (data, _) = try await URLSession.shared.data(from: url)
-        try await Task.sleep(nanoseconds: 1_000_000_000)
+        try await Task.sleep(nanoseconds: 10_000_000_000)
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         
@@ -36,6 +36,11 @@ extension OrderClient:DependencyKey {
             }
         }
     }
+    
+    static let testValue = OrderClient(
+        fetchOrders: { [] },
+        streamOrderStatus: { _ in AsyncStream { $0.finish() } }
+    )
 }
 
 extension DependencyValues {
